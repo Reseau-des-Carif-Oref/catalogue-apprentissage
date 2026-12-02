@@ -1,4 +1,7 @@
-FROM node:26.13.1-bookworm
+FROM node:22.23.4-bookworm
+
+# Les images node >= 26 ne fournissent plus yarn
+RUN npm install -g yarn@1.22.22
 
 # handle .npmrc : copy local one for dev, create one using NPM_TOKEN arg for production & recette
 ARG NPM_TOKEN
